@@ -2,8 +2,10 @@ type: object
 properties:
   week:
     type: string
+    format: date
     description: >
-      The period. Named `date` when `timeframe=daily` and `month` when `timeframe=monthly`.
+      The period, as a plain `YYYY-MM-DD` date with no time or time zone. Named
+      `date` when `timeframe=daily` and `month` when `timeframe=monthly`.
   store_id:
     type: string
     description: The store ID
@@ -24,7 +26,7 @@ properties:
       `_previous_period_perc_change`. Metrics that could not be served are absent and listed in the
       `X-Elm-Omitted-Metrics` header.
 example:
-  week: 2022-06-12T23:00:00.000Z
+  week: '2022-06-13'
   store_id: 4
   store_name: 4 London
   sku: 446677

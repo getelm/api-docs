@@ -552,8 +552,9 @@ components:
       properties:
         week:
           type: string
+          format: date
           description: |
-            The period. Named `date` when `timeframe=daily` and `month` when `timeframe=monthly`.
+            The period, as a plain `YYYY-MM-DD` date with no time or time zone. Named `date` when `timeframe=daily` and `month` when `timeframe=monthly`.
         sku:
           type: string
           nullable: true
@@ -567,7 +568,7 @@ components:
           description: |
             One property per requested metric, named after the metric. Exceptions: `unit_ros` and `value_ros` return as `average_unit_ros` and `stocking_point_unit_ros`, and some retailers report the average only. With `comparison` set, each metric gains a percentage change property suffixed `_ly_perc_change` or `_previous_period_perc_change`. Metrics that could not be served are absent and listed in the `X-Elm-Omitted-Metrics` header.
       example:
-        week: '2022-06-12T23:00:00.000Z'
+        week: '2022-06-13'
         sku: 446677
         sku_product_name: 446677 productName
         revenue: 231
@@ -576,8 +577,9 @@ components:
       properties:
         week:
           type: string
+          format: date
           description: |
-            The period. Named `date` when `timeframe=daily` and `month` when `timeframe=monthly`.
+            The period, as a plain `YYYY-MM-DD` date with no time or time zone. Named `date` when `timeframe=daily` and `month` when `timeframe=monthly`.
         store_id:
           type: string
           description: The store ID
@@ -595,7 +597,7 @@ components:
           description: |
             One property per requested metric, named after the metric. With `comparison` set, each metric gains a percentage change property suffixed `_ly_perc_change` or `_previous_period_perc_change`. Metrics that could not be served are absent and listed in the `X-Elm-Omitted-Metrics` header.
       example:
-        week: '2022-06-12T23:00:00.000Z'
+        week: '2022-06-13'
         store_id: 4
         store_name: 4 London
         sku: 446677
@@ -609,7 +611,8 @@ components:
           description: The client name.
         alert_date:
           type: string
-          description: The date of the alert.
+          format: date
+          description: The date of the alert, as a plain `YYYY-MM-DD` date with no time or time zone.
         sku_code:
           type: string
           description: The SKU code.
@@ -633,7 +636,7 @@ components:
           description: The action description.
       example:
         client_name: myCompany
-        alert_date: '2022-08-15T23:00:00.000Z'
+        alert_date: '2022-08-16'
         sku_code: 33453
         sku_description: 33453 - myCompany greatProduct
         retailer: tesco

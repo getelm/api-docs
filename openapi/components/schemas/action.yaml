@@ -5,7 +5,8 @@ properties:
     description: The client name.
   alert_date:
     type: string
-    description: The date of the alert.
+    format: date
+    description: The date of the alert, as a plain `YYYY-MM-DD` date with no time or time zone.
   sku_code:
     type: string
     description: The SKU code.
@@ -29,7 +30,7 @@ properties:
     description: The action description.
 example:
   client_name: myCompany
-  alert_date: 2022-08-15T23:00:00.000Z
+  alert_date: '2022-08-16'
   sku_code: 33453
   sku_description: 33453 - myCompany greatProduct
   retailer: tesco

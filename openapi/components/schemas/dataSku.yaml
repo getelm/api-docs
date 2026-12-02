@@ -2,8 +2,10 @@ type: object
 properties:
   week:
     type: string
+    format: date
     description: >
-      The period. Named `date` when `timeframe=daily` and `month` when `timeframe=monthly`.
+      The period, as a plain `YYYY-MM-DD` date with no time or time zone. Named
+      `date` when `timeframe=daily` and `month` when `timeframe=monthly`.
   sku:
     type: string
     nullable: true
@@ -21,7 +23,7 @@ properties:
       property suffixed `_ly_perc_change` or `_previous_period_perc_change`. Metrics that could not
       be served are absent and listed in the `X-Elm-Omitted-Metrics` header.
 example:
-  week: 2022-06-12T23:00:00.000Z
+  week: '2022-06-13'
   sku: 446677
   sku_product_name: 446677 productName
   revenue: 231
